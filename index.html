@@ -228,7 +228,6 @@
           <a href="#story">Share your story</a>
           <a href="#give">Give</a>
           <a href="#rules">Rules &amp; safety</a>
-          <a href="#your-copy">Your copy</a>
         </nav>
       </div>
     </header>
@@ -524,30 +523,6 @@ Join MAG, share your story, and help us turn an ordinary anniversary into an unf
           </div>
         </div>
       </section>
-
-      <!-- Your copy / export -->
-      <section id="your-copy" style="padding-top:0">
-        <div class="wrap">
-          <div class="sec-head">
-            <div class="rule-line"></div>
-            <h2>Your copy of this website</h2>
-          </div>
-          <div class="export-box">
-            <div>
-              <h3 style="margin-bottom:8px">Take MAG with you</h3>
-              <p>Download this website as <strong>one single file</strong> — photos included — and keep it as your own. Open it in any browser, or host it free on any static host (for example Netlify Drop, GitHub Pages or Cloudflare Pages) by uploading just that one file. No account here is required, and nothing on it phones home.</p>
-              <p><strong>How ownership works for a website like this:</strong> whoever holds the file, the hosting account and the domain name controls it. Keep your hosting and domain logins private, register any domain in your own name and email, and keep a backup copy of the downloaded file somewhere safe — that is what makes MAG yours, not anyone else's.</p>
-              <p style="margin-bottom:0">The text kit is a single file with everything in writing: the full group description, the About text, the welcome post, both post templates and all eight rules — ready to paste into Facebook.</p>
-            </div>
-            <div class="export-actions">
-              <button class="btn btn-wine" type="button" id="downloadSite">Download this website — one file (.html)</button>
-              <button class="btn btn-gold" type="button" id="downloadKit">Download the MAG text kit (.txt)</button>
-              <p class="export-note">The website download is one self-contained file: the page and all five photos are inside it, so it works on its own, anywhere.</p>
-              <div class="toast" id="exportToast" role="status"></div>
-            </div>
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer>
@@ -673,95 +648,6 @@ Join MAG, share your story, and help us turn an ordinary anniversary into an unf
             var el = document.getElementById(btn.getAttribute("data-copy"));
             if(el){ copyText(el.textContent.trim(), copyToast, "Copied — ready to paste into Facebook."); }
           });
-        });
-
-        /* ---- Export ---- */
-        var exportToast = document.getElementById("exportToast");
-
-        function fetchAsDataURL(url){
-          return fetch(url).then(function(r){
-            if(!r.ok) throw new Error("fetch failed");
-            return r.blob();
-          }).then(function(blob){
-            return new Promise(function(resolve, reject){
-              var reader = new FileReader();
-              reader.onload = function(){ resolve(reader.result); };
-              reader.onerror = reject;
-              reader.readAsDataURL(blob);
-            });
-          });
-        }
-
-        document.getElementById("downloadSite").addEventListener("click", function(){
-          toast(exportToast, "Building your single-file copy — one moment…");
-          var clone = document.documentElement.cloneNode(true);
-          var liveImgs = document.querySelectorAll("img[src]");
-          var cloneImgs = clone.querySelectorAll("img[src]");
-          var jobs = [];
-          Array.prototype.forEach.call(liveImgs, function(img, i){
-            var src = img.getAttribute("src");
-            if(!src || src.indexOf("data:") === 0) return;
-            jobs.push(fetchAsDataURL(src).then(function(dataUrl){
-              cloneImgs[i].setAttribute("src", dataUrl);
-            }).catch(function(){ /* keep the relative path as a fallback */ }));
-          });
-          Promise.all(jobs).then(function(){
-            var html = "<!doctype html>\n" + clone.outerHTML;
-            download("mag-website.html", html, "text/html;charset=utf-8");
-            toast(exportToast, "Downloaded — one file with the photos inside. It's yours to keep and host anywhere.");
-          });
-        });
-
-        function sectionText(id){
-          var el = document.getElementById(id);
-          return el ? el.textContent.trim() : "";
-        }
-
-        document.getElementById("downloadKit").addEventListener("click", function(){
-          var kit = [];
-          kit.push("MAG — MARRIAGE ANNIVERSARY GIVEAWAYS");
-          kit.push("The complete text kit: description, About text, welcome post, templates and rules.");
-          kit.push("");
-          kit.push("==================================================");
-          kit.push("1. ABOUT TEXT (short version for the group About section)");
-          kit.push("==================================================");
-          kit.push(sectionText("aboutText"));
-          kit.push("");
-          kit.push("==================================================");
-          kit.push("2. WELCOME POST (for new members)");
-          kit.push("==================================================");
-          kit.push(sectionText("welcomeTemplate"));
-          kit.push("");
-          kit.push("==================================================");
-          kit.push("3. STORY POST TEMPLATE (for couples asking for help)");
-          kit.push("==================================================");
-          kit.push("💍 My Anniversary Story — Please Help Us Celebrate 💍\n\nHi, we're [Your First Names]!\n\nOur anniversary is on: [Date]\nWe are celebrating: [Number] years together\nWe live in: [City / General Location]\n\nOur story:\n[Write 3–5 sentences about your marriage — how you met, what you've been through together, and why this anniversary matters to you.]\n\nWhat would mean the most to us:\n[For example: roses / a romantic dinner / a spa day / a hotel stay / a vacation / a simple anniversary gift]\n\nThank you so much for reading our story and for any kindness you can share. It would mean the world to us to be able to celebrate this special day together. ❤️\n\n— [Your First Names]");
-          kit.push("");
-          kit.push("==================================================");
-          kit.push("4. GIVEAWAY POST TEMPLATE (for givers)");
-          kit.push("==================================================");
-          kit.push(sectionText("giveawayTemplate"));
-          kit.push("");
-          kit.push("==================================================");
-          kit.push("5. GROUP RULES");
-          kit.push("==================================================");
-          kit.push("1. Be kind, always. No judging, shaming, bullying, or negative comments. This is a safe, loving space.");
-          kit.push("2. No scams, no selling, and no spam. This is not a buy/sell group. No links to outside sales, crypto, or paid promotions without admin approval.");
-          kit.push("3. No asking for cash directly. Giveaways are gifts and experiences, not cash transfers, unless an admin-approved fundraiser is posted.");
-          kit.push("4. Protect your privacy. Do not post your home address, phone number, bank details, or other private information in the group. Share personal details only by private message with a verified giver or admin, once you are comfortable.");
-          kit.push("5. Be honest. Please only request help if you truly need it, so gifts go to the couples who need them most.");
-          kit.push("6. No fake accounts or multiple entries. One entry per couple, per giveaway, unless the post says otherwise.");
-          kit.push("7. Respect the giver. If you win, please say thank you and, if you are comfortable, share a photo or a short update so the giver knows their kindness made a difference.");
-          kit.push("8. Admins have the final say. Admins may remove posts, comments, or members who break the rules or make others feel unsafe.");
-          kit.push("");
-          kit.push("==================================================");
-          kit.push("6. SAFETY");
-          kit.push("==================================================");
-          kit.push("Admins do their best to keep this group safe, but please use good judgement. Meet in public places when possible, verify details before accepting a gift, and never send money to claim a prize. A real giveaway will never ask you to pay a fee to win.");
-          kit.push("");
-          kit.push("MAG is a community-run group and is not a charity, business, or guarantee of a gift. All giveaways are offered in good faith by individual members and donors.");
-          download("mag-text-kit.txt", kit.join("\n"));
-          toast(exportToast, "Text kit downloaded — one file with everything in writing.");
         });
       })();
     </script>
