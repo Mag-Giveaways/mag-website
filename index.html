@@ -153,6 +153,7 @@
         padding:16px 18px;font-size:.97rem;min-height:220px;
       }
       .output:empty::before{content:"Your post will appear here as you fill in the form.";color:var(--ink-soft)}
+      #adminOutput:empty::before{content:"Your message will appear here as you fill in the form."}
       .panel .cta-row{margin-top:16px}
       .toast{
         display:none;margin-top:12px;padding:10px 14px;border-radius:9px;
@@ -182,16 +183,6 @@
       .safety ul{margin:0;padding-left:20px}
       .safety li{margin-bottom:8px}
 
-      /* Export */
-      .export-box{
-        background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
-        padding:28px;box-shadow:var(--shadow);display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:center;
-      }
-      .export-box p{color:var(--ink-soft)}
-      .export-actions{display:flex;flex-direction:column;gap:12px}
-      .export-actions .btn{width:100%}
-      .export-note{font-size:.88rem;color:var(--ink-soft);margin-top:4px}
-
       footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--ink-soft);font-size:.93rem}
       footer .serif{color:var(--ink);font-size:1.3rem}
 
@@ -201,7 +192,7 @@
         .cat-list{grid-template-columns:repeat(2,1fr)}
       }
       @media (max-width:680px){
-        .hero-grid,.builder,.copy-grid,.band .two-col,.export-box{grid-template-columns:1fr}
+        .hero-grid,.builder,.copy-grid,.band .two-col{grid-template-columns:1fr}
         .rules{grid-template-columns:1fr}
         .steps{grid-template-columns:1fr}
         .cat-grid{grid-template-columns:1fr}
@@ -213,7 +204,7 @@
         html{scroll-behavior:auto}
       }
       @media print{
-        .nav,.cta-row,.export-actions,.toast{display:none}
+        .nav,.cta-row,.toast{display:none}
         body{background:#fff;color:#000}
       }
     </style>
@@ -227,7 +218,7 @@
           <a href="#how">How it works</a>
           <a href="#story">Share your story</a>
           <a href="#give">Give</a>
-          <a href="#message-admin">Message an Admin</a>
+          <a href="#contact">Message an admin</a>
           <a href="#rules">Rules &amp; safety</a>
         </nav>
       </div>
@@ -354,7 +345,7 @@
           <div class="sec-head">
             <div class="rule-line"></div>
             <h2>Share your story</h2>
-            <p>Fill this in and it writes your anniversary post for you, ready to share. Be honest, be kind, and be yourself — you never need to prove how hard life has been. Your story is enough.</p>
+            <p>Fill this in and it writes your anniversary post for you, ready to send. Be honest, be kind, and be yourself — you never need to prove how hard life has been. Your story is enough.</p>
           </div>
           <div class="builder">
             <form class="panel" id="storyForm">
@@ -398,10 +389,10 @@
               <h3 style="margin-bottom:12px">Your post</h3>
               <div class="output" id="storyOutput" aria-live="polite"></div>
               <div class="cta-row">
-                <button class="btn btn-wine" type="button" id="copyStory">Copy my post</button>
-                <button class="btn btn-ghost" type="button" id="downloadStory">Download as a text file</button>
+                <button class="btn btn-wine" type="button" id="sendStory">Send</button>
               </div>
               <div class="toast" id="storyToast" role="status"></div>
+              <p style="margin-top:14px;font-size:.95rem;color:var(--ink-soft)">Tap Send and your email app will open with your story ready to send to the MAG admin at magadmin0@gmail.com — just press send there.</p>
             </div>
           </div>
         </div>
@@ -488,49 +479,44 @@ Join MAG, share your story, and help us turn an ordinary anniversary into an unf
         </div>
       </section>
 
-      
-      <!-- Message an Admin -->
-      <section id="message-admin" style="padding-top:0">
+      <!-- Message an admin -->
+      <section id="contact" style="padding-top:0">
         <div class="wrap">
           <div class="sec-head">
             <div class="rule-line"></div>
-            <h2>Message an Admin</h2>
-            <p>Need help sharing your story, have a question, want to give or sponsor a giveaway, or need to report something? Send a private message to an admin here. Only the admin will read it — please do not share your home address, bank details, or passwords.</p>
+            <h2>Message an admin</h2>
+            <p>Need help, have a question about a giveaway, want to sponsor or donate, or need to report something? Write your message here — it will be formatted for you, ready to send privately to an admin.</p>
           </div>
           <div class="builder">
-            <form class="panel" id="adminMessageForm">
+            <form class="panel" id="adminForm">
               <div class="field">
-                <label for="maName">Your name</label>
-                <input id="maName" type="text" placeholder="e.g. Alex" autocomplete="off" />
+                <label for="aName">Your first name</label>
+                <input id="aName" type="text" placeholder="e.g. Sam" autocomplete="off" />
               </div>
               <div class="field">
-                <label for="maContact">How can an admin reach you? <span class="hint">— optional</span></label>
-                <input id="maContact" type="text" placeholder="Email, phone, or your name on Messenger" autocomplete="off" />
-              </div>
-              <div class="field">
-                <label for="maTopic">What is this about?</label>
-                <select id="maTopic">
-                  <option>General question</option>
-                  <option>Help posting my story</option>
-                  <option>I want to give or sponsor</option>
+                <label for="aTopic">What is this about?</label>
+                <select id="aTopic">
+                  <option>Question about a giveaway</option>
+                  <option>Help sharing my story</option>
+                  <option>I want to give or sponsor a giveaway</option>
+                  <option>Help with a gift I won</option>
                   <option>Report a concern</option>
                   <option>Something else</option>
                 </select>
               </div>
               <div class="field">
-                <label for="maMessage">Your message</label>
-                <textarea id="maMessage" placeholder="Write your message to the admin here…"></textarea>
+                <label for="aMessage">Your message <span class="hint">— please don't include your home address, phone number or bank details</span></label>
+                <textarea id="aMessage" placeholder="Write your message to the admin team…"></textarea>
               </div>
             </form>
             <div class="panel">
-              <h3 style="margin-bottom:12px">Your message to the admin</h3>
-              <div class="output" id="adminMessageOutput" aria-live="polite"></div>
+              <h3 style="margin-bottom:12px">Your message</h3>
+              <div class="output" id="adminOutput" aria-live="polite"></div>
               <div class="cta-row">
-                <button class="btn btn-wine" type="button" id="copyAdminMessage">Copy my message</button>
-                <button class="btn btn-ghost" type="button" id="downloadAdminMessage">Download as a text file</button>
+                <button class="btn btn-wine" type="button" id="sendAdmin">Send</button>
               </div>
-              <p style="margin-top:12px;font-size:.92rem;color:var(--ink-soft)">Copy your message and send it privately to an admin, or keep the downloaded file for your records. In the MAG app, messages sent from Message an Admin go straight to the admin inbox.</p>
-              <div class="toast" id="adminMessageToast" role="status"></div>
+              <div class="toast" id="adminToast" role="status"></div>
+              <p style="margin-top:14px;font-size:.95rem;color:var(--ink-soft)">Tap Send and your email app will open with your message ready to send to the MAG admin at magadmin0@gmail.com — just press send there. Please don't post private details publicly in the group.</p>
             </div>
           </div>
         </div>
@@ -566,6 +552,7 @@ Join MAG, share your story, and help us turn an ordinary anniversary into an unf
           </div>
         </div>
       </section>
+
     </main>
 
     <footer>
@@ -605,15 +592,16 @@ Join MAG, share your story, and help us turn an ordinary anniversary into an unf
           } else { fallback(); }
         }
 
-        function download(filename, text, type){
-          var blob = new Blob([text], {type: type || "text/plain;charset=utf-8"});
-          var url = URL.createObjectURL(blob);
-          var a = document.createElement("a");
-          a.href = url; a.download = filename;
-          document.body.appendChild(a);
-          a.click();
-          document.body.removeChild(a);
-          window.setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+        function sendViaEmail(subject, body, toastEl, msg){
+          toast(toastEl, msg);
+          var href = "mailto:magadmin0@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+          window.setTimeout(function(){
+            var a = document.createElement("a");
+            a.href = href;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+          }, 150);
         }
 
         /* ---- Story builder ---- */
@@ -672,16 +660,49 @@ Join MAG, share your story, and help us turn an ordinary anniversary into an unf
           document.getElementById("storyForm").addEventListener(evt, buildPost);
         });
 
-        document.getElementById("copyStory").addEventListener("click", function(){
+        document.getElementById("sendStory").addEventListener("click", function(){
           var text = buildPost();
           if(!text){ toast(storyToast, "Fill in a few details first — your post will appear on the right."); return; }
-          copyText(text, storyToast, "Copied! Your post is ready to share.");
+          sendViaEmail("My MAG Anniversary Story", text, storyToast, "Opening your email app — your story is ready to send.");
         });
-        document.getElementById("downloadStory").addEventListener("click", function(){
-          var text = buildPost();
-          if(!text){ toast(storyToast, "Fill in a few details first — your post will appear on the right."); return; }
-          download("my-mag-anniversary-post.txt", text);
-          toast(storyToast, "Downloaded as a text file.");
+
+        /* ---- Message an admin builder ---- */
+        var adminFields = {
+          name: document.getElementById("aName"),
+          topic: document.getElementById("aTopic"),
+          message: document.getElementById("aMessage")
+        };
+        var adminOutput = document.getElementById("adminOutput");
+        var adminToast = document.getElementById("adminToast");
+
+        function buildAdminMessage(){
+          var name = adminFields.name.value.trim();
+          var topic = adminFields.topic.value;
+          var message = adminFields.message.value.trim();
+          if(!name && !message){ adminOutput.textContent = ""; return ""; }
+          var lines = [];
+          lines.push("Message for a MAG admin");
+          lines.push("");
+          lines.push("From: " + (name || "[Your First Name]"));
+          lines.push("About: " + topic);
+          lines.push("");
+          lines.push(message || "[Write your message here]");
+          lines.push("");
+          lines.push("Thank you!");
+          if(name){ lines.push("— " + name); }
+          var text = lines.join("\n");
+          adminOutput.textContent = text;
+          return text;
+        }
+
+        ["input","change"].forEach(function(evt){
+          document.getElementById("adminForm").addEventListener(evt, buildAdminMessage);
+        });
+
+        document.getElementById("sendAdmin").addEventListener("click", function(){
+          var text = buildAdminMessage();
+          if(!text){ toast(adminToast, "Write a few details first — your message will appear on the right."); return; }
+          sendViaEmail("Message for a MAG admin — " + adminFields.topic.value, text, adminToast, "Opening your email app — your message is ready to send to an admin.");
         });
 
         /* ---- Copy buttons for templates ---- */
@@ -693,55 +714,6 @@ Join MAG, share your story, and help us turn an ordinary anniversary into an unf
           });
         });
 
-        /* ---- Message an Admin builder ---- */
-        var maFields = {
-          name: document.getElementById("maName"),
-          contact: document.getElementById("maContact"),
-          topic: document.getElementById("maTopic"),
-          message: document.getElementById("maMessage")
-        };
-        var maOutput = document.getElementById("adminMessageOutput");
-        var maToast = document.getElementById("adminMessageToast");
-        function buildAdminMessage(){
-          if(!maFields.name) return "";
-          var name = maFields.name.value.trim();
-          var contact = maFields.contact.value.trim();
-          var topic = maFields.topic ? maFields.topic.value : "";
-          var msg = maFields.message.value.trim();
-          if(!name && !msg){ if(maOutput) maOutput.textContent = ""; return ""; }
-          var lines = [];
-          lines.push("Message for a MAG Admin");
-          lines.push("");
-          lines.push("From: " + (name || "[Your Name]"));
-          if(contact) lines.push("Reach me at: " + contact);
-          lines.push("Topic: " + topic);
-          lines.push("");
-          lines.push(msg || "[Write your message here]");
-          var text = lines.join("\n");
-          if(maOutput) maOutput.textContent = text;
-          return text;
-        }
-        var maForm = document.getElementById("adminMessageForm");
-        if(maForm){
-          ["input","change"].forEach(function(evt){ maForm.addEventListener(evt, buildAdminMessage); });
-        }
-        var copyMaBtn = document.getElementById("copyAdminMessage");
-        if(copyMaBtn){
-          copyMaBtn.addEventListener("click", function(){
-            var text = buildAdminMessage();
-            if(!text){ toast(maToast, "Add your name and a short message first — it will appear on the right."); return; }
-            copyText(text, maToast, "Copied! Your message is ready to send privately to an admin.");
-          });
-        }
-        var dlMaBtn = document.getElementById("downloadAdminMessage");
-        if(dlMaBtn){
-          dlMaBtn.addEventListener("click", function(){
-            var text = buildAdminMessage();
-            if(!text){ toast(maToast, "Add your name and a short message first — it will appear on the right."); return; }
-            download("my-message-to-mag-admin.txt", text);
-            toast(maToast, "Downloaded as a text file.");
-          });
-        }
       })();
     </script>
   </body>
