@@ -710,7 +710,7 @@ Join MAG, share your story, and help us turn an ordinary anniversary into an unf
         Array.prototype.forEach.call(document.querySelectorAll("[data-copy]"), function(btn){
           btn.addEventListener("click", function(){
             var el = document.getElementById(btn.getAttribute("data-copy"));
-            if(el){ copyText(el.textContent.trim(), copyToast, "Copied — ready to paste into Facebook."); }
+            if(el){ copyText(el.textContent.trim(), copyToast, "Copied — ready to send it to admin."); }
           });
         });
 
